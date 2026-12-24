@@ -1,0 +1,6 @@
+
+Flask
+requests
+gunicorn
+pytest
+python-dotenv
