@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherPulse</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #102a43, #243b55);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 38px;
+        }
+
+        .search {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            min-width: 0;
+        }
+
+        button {
+            padding: 15px 22px;
+            background: #00b4d8;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .weather-card {
+            background: rgba(255,255,255,0.12);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .temperature {
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .item {
+            background: rgba(255,255,255,0.12);
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .error {
+            color: #ffb4b4;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #ccd6e0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>🌤 WeatherPulse</h1>
+    <p>Real-Time Weather Monitoring System</p>
+
+    <form method="POST" class="search">
+        <input type="text"
+               name="city"
+               placeholder="Enter city name..."
+               required>
+
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if weather %}
+
+    <div class="weather-card">
+
+        <h2>
+            {{ weather.city }}, {{ weather.country }}
+        </h2>
+
+        <div class="temperature">
+            {{ weather.temperature }} °C
+        </div>
+
+        <h3>{{ weather.condition }}</h3>
+
+        <p>Feels Like: {{ weather.feels_like }} °C</p>
+
+        <div class="grid">
+
+            <div class="item">
+                <h3>💧 Humidity</h3>
+                {{ weather.humidity }} %
+            </div>
+
+            <div class="item">
+                <h3>🌬 Wind Speed</h3>
+                {{ weather.wind }} km/h
+            </div>
+
+            <div class="item">
+                <h3>🌡 Pressure</h3>
+                {{ weather.pressure }} hPa
+            </div>
+
+            <div class="item">
+                <h3>🕒 Updated Time</h3>
+                {{ weather.time }}
+            </div>
+
+        </div>
+    </div>
+
+    {% endif %}
+
+    <footer>
+        Powered by Open-Meteo API | WeatherPulse
+    </footer>
+
+</div>
+</body>
+</html>
